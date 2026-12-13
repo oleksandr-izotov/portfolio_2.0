@@ -1,6 +1,7 @@
 import {writeFileSync,mkdirSync,readFileSync} from 'node:fs'
 import {pages,owner,location,email,phone} from './content.mjs'
 import {copy} from '../dist/copy.js'
+import {groups} from '../dist/skill-set.js'
 const dist=new URL('../dist/',import.meta.url)
 const home=readFileSync(new URL('portfolio.html',import.meta.url),'utf8')
 const site='https://izotov.dev'
@@ -133,6 +134,9 @@ for(const [route,doc] of Object.entries(pages)){
 const script=/<script>\s*\(\(\)=>\{[\s\S]*?<\/script>/
 if(!script.test(home))throw Error('portfolio.html: the language script in <head> has changed, update legal/build.mjs')
 
+// Without JavaScript the Skills section falls back to a plain list per group.
+const pick=(v,lang)=>Array.isArray(v)?v[locales.indexOf(lang)]??v[0]:v
+const skillList=lang=>groups.map(group=>'<h3>'+pick(group.name,lang)+'</h3><p>'+group.items.map(([,name])=>pick(name,lang)).join(' · ')+'</p>').join('')
 function render(active,lang){
  // A direct request serves the chosen document even without JavaScript.
  // Keep its siblings inert until needed, so navigation never waits for a fetch.
@@ -142,6 +146,7 @@ function render(active,lang){
  }).join('\n')
  let html=home.replace('<!-- portfolio-link -->',`<a href="/#contact" data-home class="return">${arrow}Portfolio</a>`)
   .replace('<!-- documents -->',documents)
+  .replace('<!-- skill list -->',skillList(lang))
   .replace('<meta name="robots" content="noindex">\n','')
   .replace(script,'<script src="/boot.js"></script>')
   .replace(/<title>.*?<\/title>/,head(active,lang))

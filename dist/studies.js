@@ -304,6 +304,7 @@ export function studies(tr){
  }
  updateURLs()
  document.addEventListener('palette',updateURLs)
+ document.addEventListener('language',updateURLs)
  function track(){
   progress.style.transform=`scaleX(${reader.scrollTop/Math.max(1,reader.scrollHeight-reader.clientHeight)})`
   reader.classList.toggle('hasScrolled',reader.scrollTop>18)

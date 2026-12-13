@@ -1,3 +1,4 @@
+import {skills} from './skills.js'
 import {sweep,colors} from './navigation.js'
 import {localized} from './locale.js'
 import { world } from './world.js'
@@ -56,8 +57,8 @@ const hues=[0,222,70]
 const rgb=hex=>[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255)
 export function effects(tr){
  const root=document.documentElement, travel=$('.travel'), scene=$('.scene'), art=$('.art'),model=$('.sculpture'), source=$('.sculpture img'),movie=$('.sculpture video'),gpu=$('#metal'),ripple=$('#ripple')
- const intro=$('.intro'), klin=$('.klin'), pause=$('.pulse'), pulsec=$('.pulse canvas').getContext('2d'), head=$('header'),net=world(tr), wall=relief(tr)
- const queries=['#binom','#fortochka','#about','#contact'].map($)
+ const intro=$('.intro'), klin=$('.klin'), pause=$('.pulse'), pulsec=$('.pulse canvas').getContext('2d'), head=$('header'),net=world(tr), wall=relief(tr), keys=skills()
+ const queries=['#binom','#fortochka','#about','#contact','#skills'].map($)
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
  let stopped=reduced.matches,dirty=true,t=0,last=0,mx=0,my=0,dx=0,dy=0,index=0,hover='',shade=rgb(colors[0]),gl
  const frames=[]
@@ -174,7 +175,7 @@ export function effects(tr){
   const edge=head.offsetTop+17
   const map=globe.getBoundingClientRect(),surface=pins.getBoundingClientRect()
   const planetVisible=inView(sections[1])&&map.top+map.height*.08<innerHeight&&map.bottom-map.height*.08>0
-  return {box,f:clamp(-scroll.top/gap),sections,edge,planetVisible,pinsVisible:inView(surface)}
+  return {box,f:clamp(-scroll.top/gap),sections,edge,planetVisible,pinsVisible:inView(surface),keysVisible:inView(sections[4])&&inView(keys.canvas.getBoundingClientRect())}
  }
  function step(now){
   requestAnimationFrame(step)
@@ -184,19 +185,19 @@ export function effects(tr){
   }
   if(root.hasAttribute('data-transitioning')&&!intermediate)return
   intermediate=false
-  if(!dirty&&(stopped||(!layout?.planetVisible&&now-last<14)))return
+  if(!dirty&&(stopped||(!layout?.planetVisible&&!layout?.keysVisible&&now-last<14)))return
   if(!stopped)t+=Math.min(.048,(now-last)*.001)
   const refresh=dirty||!layout
   last=now;dirty=false
   dx+=((stopped?0:mx)-dx)*.065;dy+=((stopped?0:my)-dy)*.065
   if(refresh)layout=measure()
   const {box,f,sections,edge}=layout,mobile=compact.matches
-  const [bin,fort,bio,end]=sections
+  const [bin,fort,bio,end,skillBox]=sections
   if(refresh){
    const on=el=>el.top<=edge&&el.bottom>edge
-   head.classList.toggle('dark',on(bin)||on(end))
+   head.classList.toggle('dark',on(bin)||on(end)||on(skillBox))
    head.classList.toggle('shaded',on(bio)||on(fort)||on(bin)||box.bottom<edge-17)
-   head.dataset.over=on(end)?'contact':on(bin)?'paper':''
+   head.dataset.over=on(end)?'contact':on(bin)||on(skillBox)?'paper':''
   }
   if(!started&&inView(box)&&f<.95)start()
   const shouldPlay=!gl&&!stopped&&f<.23&&inView(box)&&!document.hidden
@@ -263,6 +264,7 @@ export function effects(tr){
   }
   if(layout.planetVisible)net(t,dx,dy,controller.getAttribute('aria-pressed')==='true',stopped)
   if(layout.pinsVisible)wall(t,dx,dy,stopped,ease(bio.top/innerHeight,.91,.14),colors[index])
+  if(layout.keysVisible)keys.draw(t,dx,dy,stopped,colors[index])
   if(inView(end))wave(t,dx,dy,stopped)
  }
  new ResizeObserver(invalidate).observe($('#home'))

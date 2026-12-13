@@ -9,6 +9,7 @@ import { pipeline } from 'node:stream'
 const root=fileURLToPath(new URL('.',import.meta.url))
 const dist=realpathSync(resolve(root,'dist'))
 const templates=['portfolio.html','content.mjs','build.mjs'].map(file=>resolve(root,'legal',file))
+templates.push(resolve(dist,'skill-set.js'),resolve(dist,'copy.js'))
 const types={
  '.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8',
  '.woff':'font/woff','.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png','.mp4':'video/mp4',
@@ -69,7 +70,7 @@ function serve(req,res){
 }
 function check(){
  rebuild()
- for(const path of ['/','/de/','/ru/','/impressum/','/datenschutz/','/de/impressum/','/ru/datenschutz/','/de/work/kliniq/','/ru/work/fortochka/','/boot.js','/locale.js','/404.html','/sitemap.xml','/robots.txt','/main.js','/studies.css','/studies.js','/work/kliniq/','/work/cp-binom/','/work/fortochka/','/world.js','/terrain.js','/sky.js','/media/pulse.mp4','/media/land.png','/type/Inter_400Regular.woff']){
+ for(const path of ['/','/de/','/ru/','/impressum/','/datenschutz/','/de/impressum/','/ru/datenschutz/','/de/work/kliniq/','/ru/work/fortochka/','/boot.js','/locale.js','/404.html','/sitemap.xml','/robots.txt','/main.js','/skills.css','/skills.js','/skill-set.js','/key-machine.js','/studies.css','/studies.js','/work/kliniq/','/work/cp-binom/','/work/fortochka/','/world.js','/terrain.js','/sky.js','/media/pulse.mp4','/media/land.png','/type/Inter_400Regular.woff']){
   if(!locate(path))throw Error('Missing '+path)
  }
  for(const slug of ['kliniq','cp-binom','fortochka']){
@@ -78,6 +79,7 @@ function check(){
   }
  }
  if(!readFileSync(locate('/'),'utf8').includes('id="fortochka"'))throw Error('Missing Fortochka')
+ if(!readFileSync(locate('/'),'utf8').includes('id="skills"'))throw Error('Missing Skills')
  if(range('bytes=10-40',25)?.end!==24||range('bytes=-32',100)?.start!==68)throw Error('Range check failed')
  console.log('Izotov Pulse: build and local paths OK')
 }
