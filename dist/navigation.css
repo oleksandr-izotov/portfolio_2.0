@@ -1,0 +1,101 @@
+/* Shared compositor-only animation for routed views and case studies. */
+#sweep{position:fixed;inset:0;z-index:2147483645;overflow:hidden;pointer-events:auto;touch-action:none;contain:strict;isolation:isolate}
+#sweep>span{
+ position:absolute;top:-1px;height:calc(100% + 2px);will-change:transform;
+ background:repeating-linear-gradient(90deg,#ffffff33 0 1px,#fff1 1px 5%,transparent 23% 30%,#0007 32% 33.333%),
+ linear-gradient(90deg,rgb(255 255 255 / var(--light)),transparent),#111113
+}
+#sweep>span:before,#sweep>span:after{content:'';position:absolute;inset:0}
+#sweep>span:before{background:var(--glint);opacity:var(--pulse)}
+#sweep>span:after{
+ background:linear-gradient(to bottom,#ffffff52,transparent 11%,transparent 90%,#ffffff50),
+ linear-gradient(155deg,transparent var(--phase),#fffb 110%,transparent);
+ opacity:.32;border-block:2px solid var(--glint)
+}
+.sweepMark{position:absolute;inset:0;margin:auto;width:clamp(54px,9.5vmin,128px);height:fit-content;color:#f9f8f6;will-change:transform,opacity}
+.sweepMark svg{display:block}
+html[data-transitioning] header,html[data-transitioning] #contact{transition:none}
+#reader[open]{animation:none}
+.locale{display:none}
+.languages{position:relative;flex:0 0 auto;z-index:2;--shape:var(--accent);--control:var(--white);text-shadow:none;letter-spacing:-.03em}
+header.dark .languages{--control:var(--ink);--shape:var(--ink)}
+.languageKey{display:flex;align-items:center;justify-content:center;gap:.48em;min-height:44px;font-size:clamp(15px,1.15vw,24px);color:var(--control);transition:color .25s;line-height:1.24}
+.meridian{width:1.63em;height:1.63em;overflow:visible;transition:transform .7s var(--ease)}
+.meridian .hub{fill:var(--shape);stroke:none;transition:fill .26s}
+.reel{display:grid;align-items:center;overflow:hidden;height:1.24em;width:1.51em}
+.currentLang{grid-area:1/1;display:block;letter-spacing:-.045em;text-align:center}
+.sign{position:relative;width:.72em;height:.72em;margin-left:.04em;transition:transform .4s var(--ease)}
+.sign:before,.sign:after{content:'';position:absolute;top:calc(50% - .7px);left:0;right:0;height:1.4px;background:currentColor}
+.sign:after{transform:rotate(90deg)}
+@media(hover:hover){
+ .languageKey:hover .meridian{transform:rotate(35deg)}
+}
+.expanded .languageKey .meridian{transform:rotate(180deg)}
+.expanded .sign{transform:rotate(135deg)}
+#languageOptions{
+ position:absolute;right:0;top:calc(100% + 9px);display:grid;padding:3px 17px;
+ background:#161617;color:#f5f4f0;border:1px solid #ffffff25;border-radius:4px;
+ box-shadow:0 10px 24px #0003,0 30px 60px #0002;
+ width:clamp(218px,16.9vw,304px);
+ clip-path:inset(0 0 100% 0);visibility:hidden;pointer-events:none;
+ transform:translateY(-8px);transition:clip-path .22s ease-in,transform .22s,visibility 0s .23s
+}
+.expanded #languageOptions{visibility:visible;clip-path:inset(-50px -65px -90px -65px);transform:none;pointer-events:auto;transition:clip-path .42s var(--ease),transform .42s var(--ease),visibility 0s}
+#languageOptions button{font:400 clamp(17px,1.28vw,23px)/1.2 Inter,Arial,sans-serif;letter-spacing:-.035em;display:flex;align-items:center;min-height:3.18em;gap:1em;text-align:left;outline-offset:1px;color:#dddcd8}
+#languageOptions button+button{border-top:1px solid #ffffff26}
+#languageOptions button:focus-visible{outline:1px solid var(--accent)}
+#languageOptions .langTag{font:400 .73em DM,monospace;letter-spacing:-.02em;color:#9e9d9b}
+#languageOptions button[aria-checked=true]{color:var(--white)}
+#languageOptions button[aria-checked=true] .langTag{color:var(--accent)}
+.languageName{transform:translateY(-7px);opacity:0;transition:opacity .15s,transform .22s var(--ease)}
+.expanded .languageName{opacity:1;transform:none;transition:opacity .3s,transform .42s var(--ease);transition-delay:calc(.018s + var(--order)*.048s)}
+.expanded #languageOptions button:is(:hover,:focus-visible) .languageName{transform:translateX(4px);color:var(--accent);transition-delay:0s}
+.tinyWave{display:flex;align-items:center;gap:2px;margin-left:auto}
+.tinyWave b{display:block;width:1.7px;background:var(--accent);transform-origin:center}
+#languageOptions button[aria-checked=false] .tinyWave{visibility:hidden}
+html:not([data-paused]) .expanded [aria-checked=true] .tinyWave b{animation:sample .92s ease-in-out infinite alternate}
+@keyframes sample{0%{transform:scaleY(.28)}50%{transform:scaleY(.76)}100%{transform:scaleY(1)}}
+@media(max-width:850px){
+ .languageKey{font-size:14px;gap:.36em}
+ .meridian{width:1.52em;height:1.52em}
+ #languageOptions{top:calc(100% + 4px)}
+}
+@media(max-width:580px){
+ .sign{display:none}
+ header{gap:4.4vw}
+ header nav{gap:3.7vw}
+ .languageKey{font-size:14px;gap:5px}
+}
+@media(max-width:370px){
+ header{gap:2.5vw}
+ header nav{gap:2.7vw}
+ .languageKey{font-size:13px;gap:3px}
+ .brand svg{width:29px}
+}
+@media(max-height:322px){
+ #languageOptions{top:100%;padding-block:0;max-height:calc(100dvh - 74px);overflow-y:auto}
+ #languageOptions button{min-height:42px}
+}
+@media(prefers-reduced-motion:reduce){
+ .expanded .meridian,.languageKey:hover .meridian{transform:none}
+ #languageOptions .tinyWave b{animation:none}
+}
+@media print{.languages,#sweep{display:none!important}}
+/* Keep the contact composition in place even during clipboard feedback. */
+.email a{display:inline-flex;align-items:center;gap:.31em}
+.email .mailArrow,.socials a svg{height:.82em;width:.82em;transition:transform .42s var(--ease)}
+.email a:hover .mailArrow,.socials a:hover svg{transform:translate(.1em,-.1em)}
+.email #copy{min-width:42px;min-height:44px;position:relative;justify-content:center;z-index:1}
+.email #copy .checked{position:absolute;transform:scale(.4);opacity:0}
+.email #copy svg{transition:opacity .18s,transform .27s var(--ease)}
+.email #copy.done .sheetsIcon{opacity:0;transform:scale(.4)}
+.email #copy.done .checked{opacity:1;transform:none}
+.email #copy span{position:absolute;top:50%;left:100%;right:auto;font-size:15px;letter-spacing:-.025em;white-space:nowrap;transform:translateY(-50%)}
+#contact .socials a{display:inline-flex;align-items:center;gap:.3em}
+#contact .socials a svg{height:.69em;width:.69em}
+#contact #wave{touch-action:pan-y pinch-zoom}
+@media(max-width:680px){
+ .email #copy span{left:auto;top:100%;right:0;font-size:14px;transform:none}
+ .socials div:first-child{gap:min(5vw,25px);font-size:min(4.65vw,20px)}
+ .email #copy{padding-inline:6px}
+}

@@ -1,81 +1,119 @@
-# Portfolio 2.0 — Oleksandr Izotov
+# Izotov Pulse
 
-The source of [izotov.dev](https://izotov.dev): a dark, blueprint-styled
-portfolio with three engineering case studies, a contact form that relays to
-Telegram, and German-law imprint and privacy pages.
+Исходники портфолио izotov.dev. Основа — архив v8 от 13 декабря 2026 года, доработанный к выкладке на прод (см. «Что изменено после v8» в конце). В комплекте три языка, три интерактивных проекта, разделы About и Let’s talk, Impressum и Datenschutz. Это самостоятельная копия без истории Git и привязки к хостингу.
 
-## Stack
+## Быстрый запуск
 
-- **Core**: React 18, TypeScript, Vite 6
-- **Styling**: Tailwind CSS v4, Motion (Framer Motion)
-- **Icons**: Lucide React
-- **Rendering**: prerendered at build time — one static HTML file per route
-- **Hosting**: nginx on a VPS behind Cloudflare, contact relay in Docker
+Распакуй весь архив. Для редактирования нужен Node.js 20 или новее. Его можно установить с [nodejs.org](https://nodejs.org/). Внешних пакетов нет, запускать `npm install` не нужно.
 
-## How the rendering works
+**В Windows** дважды нажми `START-WINDOWS.cmd`. Оставь окно консоли открытым. Если браузер не открылся, перейди по адресу из консоли.
 
-The site is a React SPA that is **prerendered into static HTML at build time**.
-`npm run build` runs three steps:
+**В Windows, macOS или Linux** можно открыть терминал в папке `Izotov-Pulse` и выполнить команду
 
-1. `vite build` — the client bundle and the HTML shell.
-2. `vite build --ssr src/entry-server.tsx` — the same app compiled for Node.
-3. `node scripts/prerender.mjs` — renders every route from `src/seo.ts` and
-   writes `dist/<route>/index.html`, each with its own title, description,
-   canonical URL and JSON-LD, then regenerates `sitemap.xml`.
-
-Two consequences worth knowing before changing anything:
-
-- **A new route has to be added in two places**: the `<Route>` in `App.tsx` *and*
-  the entry in `src/seo.ts`. A route missing from `seo.ts` is never prerendered,
-  and nginx answers it with a real 404 instead of quietly serving the home page.
-- **Route components are imported eagerly, not with `React.lazy`.** With
-  prerendered markup a lazy route hydrates as its Suspense fallback, React finds
-  a mismatch and throws the server markup away — which defeats the point. See the
-  comment in `App.tsx`.
-
-`npm run build:spa` skips the prerender and produces the plain SPA build.
-
-## Getting started
-
-```bash
-npm install
-npm run dev        # http://localhost:3000
-npm run build      # production build + prerender into dist/
-npm run lint
+```sh
+node start.mjs
 ```
 
-## Checks
+По умолчанию откроется [главная](http://127.0.0.1:4173/) на локальном сервере. [Fortochka на русском](http://127.0.0.1:4173/ru/#fortochka) открывается по прямой ссылке. Если порт занят, смотри актуальный адрес в терминале. Остановить сервер можно сочетанием `Ctrl+C`.
 
-`tools/` holds three scripts that verify hydration, per-route metadata and the
-contact relay's validation. See [tools/README.md](tools/README.md) — run them
-after touching routing, SEO metadata or the contact form.
+Без Node.js готовую сборку можно посмотреть через Python 3. Из папки проекта выполни `python3 -m http.server 4173 --bind 127.0.0.1 --directory dist`. В Windows вместо `python3` обычно используется `py`. При таком запуске HTML не пересобирается автоматически. Для модулей, шрифтов и графики нужен HTTP-сервер. Простое открытие HTML двойным щелчком не подходит.
 
-## Deployment
+## Новые страницы проектов
 
-Everything lives in `deploy/`. The scripts take the SSH target from the
-environment and refuse to run without it, so a forgotten variable cannot send a
-build to the wrong machine:
+При стандартном запуске на порту 4173 доступны [Kliniq](http://127.0.0.1:4173/ru/work/kliniq/), [БИНОМ](http://127.0.0.1:4173/ru/work/cp-binom/) и [Fortochka](http://127.0.0.1:4173/ru/work/fortochka/). Язык задаёт начало адреса: без префикса английский, `/de/` немецкий, `/ru/` русский.
 
-```bash
-export IZOTOV_SSH_TARGET=deploy@<host>   # optionally IZOTOV_SSH_KEY=~/.ssh/id_rsa
+Нажми на объёмную модель или на переключатель «Рентген». Кнопка «Как это работает» ведёт к модели работы проекта. Учебные примеры работают локально. Они не отправляют запросы в сервисы и не создают запись в школе.
 
-# static site: build, upload dist/, atomic swap (keeps the previous build)
-./deploy/deploy-static.sh
+В галерее можно выбирать экраны кнопками, свайпом или стрелками клавиатуры. Нажатие на снимок открывает просмотр, плюс увеличивает масштаб. Escape закрывает просмотр, следующее нажатие закрывает кейс. Если ты пришёл с главной, вернёшься к исходному разделу.
 
-# nginx vhost + security-headers snippet, validated with nginx -t before reload
-./deploy/deploy-nginx.sh
+Если ты уже правишь v7 на своём компьютере, распакуй v8 в отдельную папку. Ниже указан список изменений относительно v7. Сравни свои правки с этими файлами перед переносом.
 
-# contact-form relay container
-./deploy/deploy-contact-api.sh
+## Где вносить изменения
+
+Открой папку `Izotov-Pulse` в редакторе. Сохрани изменения и обнови страницу в браузере. Встроенный сервер при следующем открытии страницы обновит HTML, если исходные шаблоны изменились.
+
+| Файл | За что отвечает |
+| --- | --- |
+| `legal/portfolio.html` | Главный шаблон, общая шапка и все секции портфолио |
+| `dist/copy.js` | Тексты интерфейса и кейсов в порядке EN, DE, RU |
+| `dist/style.css`, `dist/scenes.css` | Общие стили, адаптивная вёрстка, About и Fortochka |
+| `dist/world.js`, `dist/terrain.js`, `dist/sky.js` | Маршруты и камера, точки суши, свет и атмосфера планеты |
+| `dist/studies.js`, `dist/studies.css` | Страницы проектов, галереи, переводы, интерактивные примеры и переходы |
+| `dist/media/studies/` | Рендеры и чертежи для режима «Рентген» |
+| `art/sculptures.py` | Исходники геометрии, материалов, света и камеры |
+| `dist/main.js`, `dist/effects.js` | Поведение интерфейса, интерактивные проекты и общий цикл анимации |
+| `dist/metal.js`, `dist/relief.js` | Скульптура первого экрана и панель в About |
+| `dist/navigation.js`, `dist/navigation.css` | Анимация переходов и меню языков |
+| `legal/content.mjs`, `legal/build.mjs` | Контакты и юридические тексты в порядке DE, EN, RU, генерация страниц |
+| `dist/legal.js`, `dist/legal-art.js`, `dist/legal.css` | Навигация, графика и стили юридических страниц |
+| `dist/media/`, `dist/type/` | Изображения, видео, резервные кадры, карта, шрифты и лицензии |
+
+Файлы `dist/work/*/index.html`, `dist/index.html`, `dist/impressum/index.html` и `dist/datenschutz/index.html` создаются заново. Вноси изменения разметки в шаблон и генератор, иначе они пропадут при следующей сборке. Остальные файлы из `dist` редактируются напрямую.
+
+## Сборка и проверка
+
+```sh
+node legal/build.mjs
+node start.mjs --check
 ```
 
-`deploy/nginx-host/izotov.dev.security-headers.conf` is included by **every**
-location block in the vhost. That repetition is deliberate: nginx drops inherited
-`add_header` directives in any block that adds one of its own, so headers written
-once at server level silently never ship.
+Вторая команда проверяет сборку и наличие основных файлов. Для ручной проверки открой Fortochka, выбери направление и выключи контроллер. Пунктир управления исчезнет, а активный туннель останется. Маршруты иллюстрируют архитектуру архивного проекта. Они не подключаются к серверам VPN. Также проверь смену языка, паузу анимаций, открытие кейсов и переходы между страницами.
 
-The contact relay needs `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` in
-`deploy/contact-api/.env` — untracked, and it must stay that way.
+## Если захочешь изменить модели
 
-See [deploy/README.md](deploy/README.md) for the first-run flow, including the
-certbot bootstrap.
+Для запуска сайта рендерить заново ничего не нужно. Чтобы поменять 3D-обложки, отредактируй `art/sculptures.py`. Я проверил его в Blender 4.3.2. Из пустой папки вывода запусти команду, подставив путь к сценарию.
+
+```sh
+blender -b -P /path/to/Izotov-Pulse/art/sculptures.py -- 0 1460 128
+```
+
+Первое число выбирает Kliniq (0), БИНОМ (1) или Fortochka (2). Второе задаёт размер квадратного кадра, третье — количество сэмплов. Для черновика подойдут 512 и 8. При нуле сэмплов сохраняется только SVG. Результат с тем же именем в папке вывода перезапишется.
+
+Для Kliniq будут созданы `case0_1460.png` и `lines0.svg`. Экспортируй SVG в PNG размером 1440 × 1440 с прозрачностью, затем конвертируй обе картинки в WebP с сохранением альфа-канала. Замени `kliniq.webp` и `kliniq-lines.webp` в папке `dist/media/studies/`. Для остальных проектов используются имена `cp-binom` и `fortochka`. Прямой сборки Blender на сайте нет.
+
+## Языки и адреса
+
+Каждая страница собрана в трёх языках: английский в корне, немецкий под `/de/`, русский под `/ru/`. Всего 18 страниц: главная, Impressum, Datenschutz и три кейса в `/work/`. У каждой свои `title`, `description`, `canonical`, `hreflang` и Open Graph; таблица этих текстов лежит в `legal/build.mjs` (объект `meta`). Сборка сразу подставляет тексты из `dist/copy.js` в разметку, поэтому страница читается и без скриптов.
+
+Переключатель языка не перезагружает страницу: тексты меняются на месте, а адрес переписывается на нужный язык (`dist/locale.js`). Выбор сохраняется в `localStorage` под ключом `pulse-lang`. `dist/boot.js` в `<head>` при первом заходе на английский адрес уводит на сохранённый язык или на язык браузера (немецкий → `/de/`, русский и украинский → `/ru/`) и переносит старые ссылки вида `?lang=ru` на новые адреса.
+
+Встроенных скриптов в HTML нет: на проде CSP разрешает только скрипты с того же адреса (`script-src 'self'`).
+
+## Стенд и выкладка
+
+Конфиг nginx лежит в `deploy/nginx/`. Локации (`izotov.dev.locations.conf`) общие для прода и стенда, так что стенд отдаёт сайт с теми же заголовками, CSP, кешированием, 404 и переадресациями со старых адресов (`/medtech-case-study` → `/work/kliniq/` и т. п.).
+
+Стенд: `docker compose -f deploy/stand/compose.yaml up -d`. Он отдаёт `dist/` на `127.0.0.1:8090` и на адресе сервера в Tailscale, порт 8090. Это обычный HTTP, поэтому в его заголовках нет HSTS и `upgrade-insecure-requests`, остальное как на проде.
+
+Прод: `IZOTOV_SSH_TARGET=deploy@<host> ./deploy/deploy-static.sh` собирает страницы, прогоняет проверку и заменяет `/srv/izotov.dev/dist` атомарно, оставляя предыдущий релиз в `dist.bak.prev`. Конфиги nginx ставятся отдельно: `izotov.dev.conf` в `sites-available`, два остальных файла в `/etc/nginx/snippets/`.
+
+## Изменения относительно v7
+
+- `art/sculptures.py`
+- `dist/copy.js`
+- `dist/legal.js`
+- `dist/main.js`
+- `dist/media/studies/cp-binom-lines.webp`
+- `dist/media/studies/cp-binom.webp`
+- `dist/media/studies/fortochka-lines.webp`
+- `dist/media/studies/fortochka.webp`
+- `dist/media/studies/kliniq-lines.webp`
+- `dist/media/studies/kliniq.webp`
+- `dist/studies.css`
+- `dist/studies.js`
+- `dist/style.css`
+- `legal/build.mjs`
+- `legal/portfolio.html`
+- `start.mjs`
+
+HTML-страницы генерируются при запуске. Установка сторонних пакетов не нужна.
+
+## Что изменено после v8
+
+- Язык живёт в адресе (`/de/`, `/ru/`), 18 страниц собираются заранее с SEO-разметкой, добавлены `sitemap.xml`, `robots.txt`, превью `media/og.png` и иконка `media/apple-touch-icon.png`. `noindex` убран.
+- Встроенный скрипт из `<head>` вынесен в `dist/boot.js` ради CSP. Новый модуль `dist/locale.js`; под него поправлены `main.js`, `legal.js`, `studies.js`, `effects.js`.
+- Datenschutz описывает настоящий хостинг: сервер HOSTKEY в Исландии, Cloudflare, журналы nginx 14 дней.
+- Ссылки «Технический разбор» на старые страницы удалены: старые адреса теперь ведут на новые кейсы.
+- На узких экранах под шапкой появилась подложка цвета текущей секции, чтобы текст не наезжал на меню.
+- На телефоне артроскопия сокращается до «Артро.», а не «Колено».
+- Страница `404.html`, права на файлы (архив приходил с 0600, nginx отвечал бы 403), конфиги nginx и стенд в `deploy/`.

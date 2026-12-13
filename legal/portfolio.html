@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="robots" content="noindex">
+<title>Oleksandr Izotov — Software engineer, Stuttgart</title>
+<link rel="icon" href="/media/mark.svg">
+<link rel="apple-touch-icon" href="/media/apple-touch-icon.png">
+<link rel="preload" href="/type/Inter_400Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/media/pulse.webp" as="image">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/scenes.css">
+<link rel="stylesheet" href="/legal.css">
+<link rel="stylesheet" href="/navigation.css">
+<link rel="stylesheet" href="/studies.css">
+<script>
+(()=>{
+ const opts=new URLSearchParams(location.search)
+ let preferred=opts.get('lang')
+ if(!preferred){try{preferred=localStorage.getItem('pulse-lang')}catch{}}
+ if(['de','en','ru'].includes(preferred))document.documentElement.lang=preferred
+ if(['1','2'].includes(opts.get('accent')))document.documentElement.dataset.accent=opts.get('accent')
+})()
+</script>
+<noscript><style>.locale,.object,.forget{display:none!important}</style></noscript>
+<script type="module" src="/main.js"></script>
+</head>
+<body id="top">
+<header>
+ <a href="#home" class="brand" aria-label="Izotov">
+  <svg width="48" height="32" viewBox="0 0 48 32" fill="currentColor" aria-hidden="true"><path d="M0 31 10 1h10L10 31H0Z"/><circle cx="32" cy="16" r="11.5" stroke="currentColor" stroke-width="8.5" fill="none"/></svg>
+  <b>izotov.dev</b>
+ </a>
+ <nav><a href="#kliniq" data-i="work">Work</a><a href="#about" data-i="about">About</a><a href="#contact" data-i="contact">Contact</a></nav>
+ <!-- portfolio-link -->
+ <label class="locale"><select aria-label="Language"><option value="en">EN</option><option value="de">DE</option><option value="ru">RU</option></select><svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="m1 1 4 4 4-4" stroke="currentColor" stroke-width="1.4"/></svg></label>
+</header>
+<main id="home">
+<div class="travel">
+ <div id="kliniq" aria-hidden="true"></div>
+ <div class="scene">
+  <div class="art" aria-hidden="true">
+   <div class="sculpture"><img src="/media/pulse.webp" alt="" fetchpriority="high"><video muted playsinline loop disablepictureinpicture preload="auto"></video></div>
+   <canvas id="metal"></canvas><canvas id="ripple"></canvas>
+  </div>
+  <div class="intro">
+   <div class="introCopy"><h1><span>Oleksandr</span><span>Izotov<i></i></span></h1>
+   <p><span data-i="job">Software engineer</span><br><span class="muted" data-i="city">Stuttgart, Germany</span></p></div>
+   <div class="introFoot">
+    <div class="worklinks"><span data-i="selected">Selected work</span><a href="#kliniq">Kliniq</a><a href="#binom">cp-binom</a><a href="#fortochka">Fortochka</a></div>
+    <div class="controls"><div class="paints" role="group" aria-label="Accent"><button data-color="0" aria-label="Tangerine" title="#FF592C" aria-pressed="true"></button><button data-color="1" aria-label="Periwinkle" title="#99A6FF" aria-pressed="false"></button><button data-color="2" aria-label="Citron" title="#D8F86D" aria-pressed="false"></button></div>
+    <button class="pulse" aria-pressed="false"><canvas width="250" height="70"></canvas><svg width="15" height="16" viewBox="0 0 14 16"><path fill="currentColor" d="M1 1h4v14H1zm8 0h4v14H9z"/></svg></button></div>
+   </div>
+  </div>
+  <section class="klin project" inert aria-labelledby="klinTitle">
+   <div class="klinHead">
+    <h2 id="klinTitle">Kliniq<i></i></h2>
+    <div><h3 data-i="or">Operating room scheduling</h3><p class="muted" id="how" data-i="drag">Move a booking onto another to test for a conflict.</p></div>
+   </div>
+   <div class="scheduler" aria-describedby="how">
+    <div class="axis"><span data-i="day">Day view</span><div class="scale"></div></div>
+    <div class="lanes"></div>
+    <div class="result" aria-live="polite"></div><button class="reset textLink" data-i="reset" hidden>Reset</button>
+   </div>
+   <div class="projectFoot"><small>Kotlin　/　SvelteKit　/　PostgreSQL</small><a class="textLink" href="/work/kliniq/" data-case="0" data-i="story">View case study</a></div>
+  </section>
+ </div>
+</div>
+<section class="binom project grid" id="binom" aria-labelledby="binTitle">
+ <div class="projectCopy">
+  <h2 id="binTitle">cp-binom<i></i></h2>
+  <h3 data-i="school">A school for 200+ students</h3>
+  <p data-i="schoolP">A student can pick a course and find a group with an open seat. Teachers manage lessons, materials and tests in the same place.</p>
+  <div class="chapters"><button data-page="0" class="chosen" data-i="cover">Cover</button><button data-page="1" data-i="courses">Courses</button><button data-page="2" data-i="maths">Mathematics</button><button data-page="3" data-i="places">Open places</button></div>
+ </div>
+ <div class="desk">
+  <button class="book" aria-label="Turn the page">
+   <span class="sheets"></span><span class="leaf"></span><span class="loose"></span>
+  </button>
+ </div>
+ <div class="projectFoot"><small>Java　/　Spring Boot　/　React</small><a class="textLink" href="/work/cp-binom/" data-case="1" data-i="story">View case study</a></div>
+</section>
+<section class="fort project grid" id="fortochka" aria-labelledby="fortTitle">
+ <div class="projectCopy">
+  <div class="fortIntro">
+   <div class="networkKind"><span data-i="network">Private VPN</span><span data-i="archive">Archived Sep 2026</span></div>
+   <h2 id="fortTitle">Fortochka<i></i></h2>
+   <p data-i="networkP">I could restart the controller without dropping anyone’s VPN connection. Traffic went straight to the servers.</p>
+  </div>
+  <div class="routeBlock">
+   <div class="routeScale"><span id="routeTitle" data-i="origin">From Stuttgart</span><span data-i="simulation">Simulation</span></div>
+   <div class="routes" role="radiogroup" aria-labelledby="routeTitle">
+    <button class="routeItem" type="button" role="radio" data-place="nyc" aria-checked="true" tabindex="0"><i aria-hidden="true"></i><span data-i="nyc">New York</span><span class="trace" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></span><span class="distance"></span></button>
+    <button class="routeItem" type="button" role="radio" data-place="rek" aria-checked="false" tabindex="-1"><i aria-hidden="true"></i><span data-i="rek">Reykjavík</span><span class="trace" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></span><span class="distance"></span></button>
+    <button class="routeItem" type="button" role="radio" data-place="ist" aria-checked="false" tabindex="-1"><i aria-hidden="true"></i><span data-i="ist">Istanbul</span><span class="trace" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></span><span class="distance"></span></button>
+   </div>
+   <div class="control">
+    <button id="switch" type="button" aria-pressed="true" aria-describedby="signal"><span class="toggle"></span><span data-i="switch">Controller</span></button>
+    <div id="signal" aria-live="polite"></div>
+   </div>
+  </div>
+ </div>
+ <div class="orbit" aria-hidden="true">
+  <canvas id="sky"></canvas><canvas id="land"></canvas><canvas id="sphere"></canvas>
+ </div>
+ <div class="projectFoot"><small>Python　/　FastAPI　/　AmneziaWG</small><a class="textLink" href="/work/fortochka/" data-case="2" data-i="story">View case study</a></div>
+</section>
+<section id="about">
+ <div class="pinStage">
+  <button class="relief" type="button"><canvas id="pins" aria-hidden="true"></canvas></button>
+  <div class="pinIndex"><span class="pinNumber">01 / 05</span><span class="motif" aria-live="polite"></span><span class="pager">
+    <button class="prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M22 12H2m9-9-9 9 9 9"/></svg></button>
+    <button class="nextItem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 12h20m-9-9 9 9-9 9"/></svg></button>
+   </span></div>
+ </div>
+ <div class="bio">
+  <h2><span data-i="about">About</span><i></i></h2>
+  <p class="bioLead" data-i="bio">I’m Oleksandr. I build software from the database to the interface and run it on my own servers.</p>
+  <div class="career">
+   <button class="entry"><b>RECARO Aircraft Seating</b><time data-i="workDate">Mar 2026 – present</time><span data-i="workRole">Working student · Software, data analysis and testing</span></button>
+   <button class="entry"><b data-i="uni">University of Stuttgart</b><time data-i="schoolDate">Oct 2026 – present</time><span data-i="study">B.Sc. Mathematics</span></button>
+  </div>
+  <details><summary data-i="stack">Tools I use</summary><div class="tools"><p data-i="engine">I use Kotlin and Java for backend services, Python for data work, and TypeScript for interfaces.</p><p data-i="infra">PostgreSQL stores the data. I deploy with Docker and Nginx on Linux.</p></div></details>
+  <details><summary data-i="process">How I work</summary><div class="tools"><p data-i="processText">I define the requirements and architecture, use coding agents for most implementation work, then review the changes and test the edge cases myself.</p></div></details>
+ </div>
+</section>
+<section id="contact">
+ <div class="endTitle"><h2 data-i="talk">Let’s talk.</h2><div class="email"><a href="mailto:oleksandr@izotov.dev">oleksandr@izotov.dev<svg aria-hidden="true" class="mailArrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20 20 4M5 4h15v15"/></svg></a><button id="copy"><svg aria-hidden="true" class="sheetsIcon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="7" y="7" width="13.5" height="14" rx="2"/><path d="M16 4V3H4a1 1 0 0 0-1 1v12h1"/></svg><svg class="checked" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.1" fill="none"><path d="m3 13 6 6L21 5"/></svg><span aria-live="polite"></span></button></div></div>
+ <div class="lastArt"><canvas id="wave" aria-hidden="true"></canvas></div>
+ <div class="socials"><div><a href="https://github.com/oleksandr-izotov" target="_blank" rel="noopener">GitHub<svg aria-hidden="true" class="mailArrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20 20 4M5 4h15v15"/></svg></a><a href="https://www.linkedin.com/in/oleksandr-izotov/" target="_blank" rel="noopener">LinkedIn<svg aria-hidden="true" class="mailArrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20 20 4M5 4h15v15"/></svg></a><a href="https://t.me/lunevvvv" target="_blank" rel="noopener">Telegram<svg aria-hidden="true" class="mailArrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20 20 4M5 4h15v15"/></svg></a></div><div><span>Stuttgart</span> <time id="clock"></time></div></div>
+ <footer><span>© Oleksandr Izotov 2026</span><div><a href="/impressum/" data-legal="impressum">Impressum</a><a href="/datenschutz/" data-legal="datenschutz">Datenschutz</a></div><a href="#home" data-i="backtop">Back to top</a></footer>
+</section>
+</main>
+<!-- documents -->
+<dialog id="reader" aria-labelledby="storytitle">
+ <div class="studyBar">
+  <button class="close" autofocus><span class="x" aria-hidden="true"></span><span data-i="close">Close</span></button>
+  <nav class="projectList" aria-label="Projects"></nav>
+  <div class="studyLocale"></div><div class="readProgress" aria-hidden="true"></div>
+ </div>
+ <article></article>
+</dialog>
+<dialog id="viewer" aria-label="Gallery">
+ <div class="viewBar"><button class="close"><span class="x" aria-hidden="true"></span><span data-i="close">Close</span></button>
+ <div class="viewChoices"></div><button class="viewZoom" aria-label="Zoom">+</button></div>
+ <div class="viewScroll"><img alt="" width="2400" height="1500"></div>
+</dialog>
+</body></html>

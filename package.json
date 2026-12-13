@@ -1,37 +1,15 @@
 {
-  "name": "izotov-portfolio",
-  "version": "0.1.0",
+  "name": "izotov-pulse",
+  "version": "1.0.0",
   "private": true,
-  "dependencies": {
-    "@tailwindcss/vite": "^4.1.18",
-    "lucide-react": "^0.487.0",
-    "motion": "^12.34.0",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "react-router-dom": "^7.13.1",
-    "tailwindcss": "^4.1.18"
-  },
-  "devDependencies": {
-    "@eslint/js": "^9.17.0",
-    "@types/node": "^20.10.0",
-    "@types/react": "^19.2.13",
-    "@types/react-dom": "^19.2.3",
-    "@vitejs/plugin-react-swc": "^3.10.2",
-    "eslint": "^9.17.0",
-    "eslint-plugin-react-hooks": "^5.1.0",
-    "eslint-plugin-react-refresh": "^0.4.16",
-    "globals": "^15.14.0",
-    "sharp": "^0.34.5",
-    "typescript": "^5.7.2",
-    "typescript-eslint": "^8.18.0",
-    "vite": "6.3.5"
-  },
+  "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "node scripts/build.mjs",
-    "lint": "eslint .",
-    "preview": "vite preview",
-    "build:spa": "vite build"
+    "start": "node start.mjs",
+    "dev": "node start.mjs",
+    "build": "node legal/build.mjs",
+    "check": "node start.mjs --check"
   },
-  "type": "module"
+  "engines": {
+    "node": ">=20"
+  }
 }

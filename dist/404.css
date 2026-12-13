@@ -1,0 +1,12 @@
+@font-face{font-family:Inter;src:url(type/Inter_400Regular.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:DM;src:url(type/DMMono_400Regular.woff) format("woff");font-display:swap}
+:root{color-scheme:dark;background:#0a0a0a;color:#f5f4f0;font:400 16px/1.35 Inter,Arial,sans-serif;letter-spacing:-.034em}
+body{margin:0;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(24px,4vw,72px);box-sizing:border-box}
+a{color:inherit}
+.brand{display:inline-flex;align-items:center;gap:.5em;font-weight:700;font-size:20px;text-decoration:none}
+h1{font-size:min(34vw,40svh);line-height:.85;margin:0;font-weight:400;letter-spacing:-.06em}
+h1 i{display:inline-block;width:.14em;height:.14em;border-radius:50%;background:#ff592c;margin-left:.04em}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:14px;font-size:clamp(17px,1.6vw,24px)}
+li{display:flex;gap:1em;align-items:baseline;flex-wrap:wrap}
+small{font:12px DM,monospace;color:#aaa9a6;width:2.4em}
+li a{text-underline-offset:.25em;text-decoration-thickness:1px}

@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="de" data-study-entry="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0a">
+<title>Kliniq — Oleksandr Izotov</title>
+<meta name="description" content="Kliniq: OP-Planung mit Kotlin, SvelteKit und PostgreSQL. Zwei Teams buchen denselben Saal gleichzeitig. Probier aus, wer ihn bekommt.">
+<link rel="canonical" href="https://izotov.dev/de/work/kliniq/">
+<link rel="alternate" hreflang="en" href="https://izotov.dev/work/kliniq/">
+<link rel="alternate" hreflang="de" href="https://izotov.dev/de/work/kliniq/">
+<link rel="alternate" hreflang="ru" href="https://izotov.dev/ru/work/kliniq/">
+<link rel="alternate" hreflang="x-default" href="https://izotov.dev/work/kliniq/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="izotov.dev">
+<meta property="og:title" content="Kliniq — Oleksandr Izotov">
+<meta property="og:description" content="Kliniq: OP-Planung mit Kotlin, SvelteKit und PostgreSQL. Zwei Teams buchen denselben Saal gleichzeitig. Probier aus, wer ihn bekommt.">
+<meta property="og:url" content="https://izotov.dev/de/work/kliniq/">
+<meta property="og:image" content="https://izotov.dev/media/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/media/mark.svg">
+<link rel="apple-touch-icon" href="/media/apple-touch-icon.png">
+<link rel="preload" href="/type/Inter_400Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/media/studies/kliniq.webp" as="image">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/scenes.css">
+<link rel="stylesheet" href="/legal.css">
+<link rel="stylesheet" href="/navigation.css">
+<link rel="stylesheet" href="/studies.css">
+<script src="/boot.js"></script>
+<noscript><style>.locale,.object,.forget{display:none!important}</style></noscript>
+<script type="module" src="/main.js"></script>
+</head>
+<body id="top">
+<header>
+ <a href="#home" class="brand" aria-label="Izotov">
+  <svg width="48" height="32" viewBox="0 0 48 32" fill="currentColor" aria-hidden="true"><path d="M0 31 10 1h10L10 31H0Z"/><circle cx="32" cy="16" r="11.5" stroke="currentColor" stroke-width="8.5" fill="none"/></svg>
+  <b>izotov.dev</b>
+ </a>
+ <nav><a href="#kliniq" data-i="work">Projekte</a><a href="#about" data-i="about">Profil</a><a href="#contact" data-i="contact">Kontakt</a></nav>
+ <a href="/de/#contact" data-home class="return"><svg class="arrow" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 12h29M19 1l11 11-11 11"/></svg>Portfolio</a>
+ <label class="locale"><select aria-label="Language"><option value="en">EN</option><option value="de">DE</option><option value="ru">RU</option></select><svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="m1 1 4 4 4-4" stroke="currentColor" stroke-width="1.4"/></svg></label>
+</header>
+<main id="home">
+<div class="travel">
+ <div id="kliniq" aria-hidden="true"></div>
+ <div class="scene">
+  <div class="art" aria-hidden="true">
+   <div class="sculpture"><img src="/media/pulse.webp" alt="" loading="lazy"><video muted playsinline loop disablepictureinpicture preload="auto"></video></div>
+   <canvas id="metal"></canvas><canvas id="ripple"></canvas>
+  </div>
+  <div class="intro">
+   <div class="introCopy"><h1><span>Oleksandr</span><span>Izotov<i></i></span></h1>
+   <p><span data-i="job">Softwareentwickler</span><br><span class="muted" data-i="city">Stuttgart, Deutschland</span></p></div>
+   <div class="introFoot">
+    <div class="worklinks"><span data-i="selected">Auswahl</span><a href="#kliniq">Kliniq</a><a href="#binom">cp-binom</a><a href="#fortochka">Fortochka</a></div>
+    <div class="controls"><div class="paints" role="group" aria-label="Accent"><button data-color="0" aria-label="Tangerine" title="#FF592C" aria-pressed="true"></button><button data-color="1" aria-label="Periwinkle" title="#99A6FF" aria-pressed="false"></button><button data-color="2" aria-label="Citron" title="#D8F86D" aria-pressed="false"></button></div>
+    <button class="pulse" aria-pressed="false"><canvas width="250" height="70"></canvas><svg width="15" height="16" viewBox="0 0 14 16"><path fill="currentColor" d="M1 1h4v14H1zm8 0h4v14H9z"/></svg></button></div>
+   </div>
+  </div>
+  <section class="klin project" inert aria-labelledby="klinTitle">
+   <div class="klinHead">
+    <h2 id="klinTitle">Kliniq<i></i></h2>
+    <div><h3 data-i="or">OP-Planung</h3><p class="muted" id="how" data-i="drag">Zieh einen Termin auf einen anderen, um die Prüfung zu testen.</p></div>
+   </div>
+   <div class="scheduler" aria-describedby="how">
+    <div class="axis"><span data-i="day">Tag</span><div class="scale"></div></div>
+    <div class="lanes"></div>
+    <div class="result" aria-live="polite"></div><button class="reset textLink" data-i="reset" hidden>Zurücksetzen</button>
+   </div>
+   <div class="projectFoot"><small>Kotlin　/　SvelteKit　/　PostgreSQL</small><a class="textLink" href="/de/work/kliniq/" data-case="0" data-i="story">Projekt ansehen</a></div>
+  </section>
+ </div>
+</div>
+<section class="binom project grid" id="binom" aria-labelledby="binTitle">
+ <div class="projectCopy">
+  <h2 id="binTitle">cp-binom<i></i></h2>
+  <h3 data-i="school">Eine Schule für über 200 Schüler</h3>
+  <p data-i="schoolP">Schüler finden Kurse und Gruppen mit freien Plätzen. Lehrkräfte verwalten dort auch Unterricht, Materialien und Tests.</p>
+  <div class="chapters"><button data-page="0" class="chosen" data-i="cover">Einband</button><button data-page="1" data-i="courses">Kurse</button><button data-page="2" data-i="maths">Mathematik</button><button data-page="3" data-i="places">Freie Plätze</button></div>
+ </div>
+ <div class="desk">
+  <button class="book" aria-label="Turn the page">
+   <span class="sheets"></span><span class="leaf"></span><span class="loose"></span>
+  </button>
+ </div>
+ <div class="projectFoot"><small>Java　/　Spring Boot　/　React</small><a class="textLink" href="/de/work/cp-binom/" data-case="1" data-i="story">Projekt ansehen</a></div>
+</section>
+<section class="fort project grid" id="fortochka" aria-labelledby="fortTitle">
+ <div class="projectCopy">
+  <div class="fortIntro">
+   <div class="networkKind"><span data-i="network">Privates VPN</span><span data-i="archive">Archiviert 09.2026</span></div>
+   <h2 id="fortTitle">Fortochka<i></i></h2>
+   <p data-i="networkP">Ich konnte die Steuerung neu starten, ohne VPN-Verbindungen zu trennen. Der Datenverkehr lief direkt über die Server.</p>
+  </div>
+  <div class="routeBlock">
+   <div class="routeScale"><span id="routeTitle" data-i="origin">Ab Stuttgart</span><span data-i="simulation">Simulation</span></div>
+   <div class="routes" role="radiogroup" aria-labelledby="routeTitle">
+    <button class="routeItem" type="button" role="radio" data-place="nyc" aria-checked="true" tabindex="0"><i aria-hidden="true"></i><span data-i="nyc">New York</span><span class="trace" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></span><span class="distance"></span></button>
+    <button class="routeItem" type="button" role="radio" data-place="rek" aria-checked="false" tabindex="-1"><i aria-hidden="true"></i><span data-i="rek">Reykjavík</span><span class="trace" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></span><span class="distance"></span></button>
+    <button class="routeItem" type="button" role="radio" data-place="ist" aria-checked="false" tabindex="-1"><i aria-hidden="true"></i><span data-i="ist">Istanbul</span><span class="trace" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></span><span class="distance"></span></button>
+   </div>
+   <div class="control">
+    <button id="switch" type="button" aria-pressed="true" aria-describedby="signal"><span class="toggle"></span><span data-i="switch">Steuerung</span></button>
+    <div id="signal" aria-live="polite"></div>
+   </div>
+  </div>
+ </div>
+ <div class="orbit" aria-hidden="true">
+  <canvas id="sky"></canvas><canvas id="land"></canvas><canvas id="sphere"></canvas>
+ </div>
+ <div class="projectFoot"><small>Python　/　FastAPI　/　AmneziaWG</small><a class="textLink" href="/de/work/fortochka/" data-case="2" data-i="story">Projekt ansehen</a></div>
+</section>
+<section id="about">
+ <div class="pinStage">
+  <button class="relief" type="button"><canvas id="pins" aria-hidden="true"></canvas></button>
+  <div class="pinIndex"><span class="pinNumber">01 / 05</span><span class="motif" aria-live="polite"></span><span class="pager">
+    <button class="prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M22 12H2m9-9-9 9 9 9"/></svg></button>
+    <button class="nextItem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 12h20m-9-9 9 9-9 9"/></svg></button>
+   </span></div>
+ </div>
+ <div class="bio">
+  <h2><span data-i="about">Profil</span><i></i></h2>
+  <p class="bioLead" data-i="bio">Ich bin Oleksandr. Ich entwickle Software von der Datenbank bis zur Oberfläche und betreibe sie selbst.</p>
+  <div class="career">
+   <button class="entry"><b>RECARO Aircraft Seating</b><time data-i="workDate">Seit März 2026</time><span data-i="workRole">Werkstudent · Software, Datenanalyse und Tests</span></button>
+   <button class="entry"><b data-i="uni">Universität Stuttgart</b><time data-i="schoolDate">Seit Okt. 2026</time><span data-i="study">B.Sc. Mathematik</span></button>
+  </div>
+  <details><summary data-i="stack">Technologien</summary><div class="tools"><p data-i="engine">Für Backend-Dienste nutze ich Kotlin und Java, für Datenanalyse Python und für Oberflächen TypeScript.</p><p data-i="infra">Daten speichere ich in PostgreSQL. Für den Betrieb nutze ich Docker und Nginx auf Linux.</p></div></details>
+  <details><summary data-i="process">Arbeitsweise</summary><div class="tools"><p data-i="processText">Ich definiere Anforderungen und Architektur. Coding-Agenten schreiben den Großteil des Codes. Ich prüfe die Änderungen und teste die Grenzfälle.</p></div></details>
+ </div>
+</section>
+<section id="contact">
+ <div class="endTitle"><h2 data-i="talk">Schreib mir.</h2><div class="email"><a href="mailto:oleksandr@izotov.dev">oleksandr@izotov.dev<svg aria-hidden="true" class="mailArrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20 20 4M5 4h15v15"/></svg></a><button id="copy"><svg aria-hidden="true" class="sheetsIcon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="7" y="7" width="13.5" height="14" rx="2"/><path d="M16 4V3H4a1 1 0 0 0-1 1v12h1"/></svg><svg class="checked" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.1" fill="none"><path d="m3 13 6 6L21 5"/></svg><span aria-live="polite"></span></button></div></div>
+ <div class="lastArt"><canvas id="wave" aria-hidden="true"></canvas></div>
+ <div class="socials"><div><a href="https://github.com/oleksandr-izotov" target="_blank" rel="noopener">GitHub<svg aria-hidden="true" class="mailArrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20 20 4M5 4h15v15"/></svg></a><a href="https://www.linkedin.com/in/oleksandr-izotov/" target="_blank" rel="noopener">LinkedIn<svg aria-hidden="true" class="mailArrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20 20 4M5 4h15v15"/></svg></a><a href="https://t.me/lunevvvv" target="_blank" rel="noopener">Telegram<svg aria-hidden="true" class="mailArrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20 20 4M5 4h15v15"/></svg></a></div><div><span>Stuttgart</span> <time id="clock"></time></div></div>
+ <footer><span>© Oleksandr Izotov 2026</span><div><a href="/de/impressum/" data-legal="impressum">Impressum</a><a href="/de/datenschutz/" data-legal="datenschutz">Datenschutz</a></div><a href="#home" data-i="backtop">Nach oben</a></footer>
+</section>
+</main>
+<template data-panel="impressum"><div id="progress" aria-hidden="true"></div>
+<main>
+ <div class="mast">
+  <div class="headline"><h1 lang="de">Impressum<i></i></h1>
+   <p><span data-lang="de" lang="de">Persönliches Portfolio von Oleksandr Izotov</span><span data-lang="en" lang="en">Legal notice for the portfolio of Oleksandr Izotov</span><span data-lang="ru" lang="ru">Сведения о владельце портфолио</span></p>
+  </div>
+  <div class="object" aria-hidden="true"><canvas id="figure"></canvas></div>
+ </div>
+ <div class="reading">
+  <aside>
+   <nav class="contents"><a href="#kontakt"><small>01</small><span data-lang="de" lang="de">Anbieter und Kontakt</span><span data-lang="en" lang="en">Owner and contact</span><span data-lang="ru" lang="ru">Владелец и контакты</span></a>
+<a href="#portfolio"><small>02</small><span data-lang="de" lang="de">Über diese Website</span><span data-lang="en" lang="en">About this site</span><span data-lang="ru" lang="ru">Об этом сайте</span></a>
+<a href="#inhalte"><small>03</small><span data-lang="de" lang="de">Verantwortung für Inhalte</span><span data-lang="en" lang="en">Responsibility for content</span><span data-lang="ru" lang="ru">Ответственность за материалы</span></a>
+<a href="#links"><small>04</small><span data-lang="de" lang="de">Externe Links</span><span data-lang="en" lang="en">External links</span><span data-lang="ru" lang="ru">Внешние ссылки</span></a></nav>
+  </aside>
+  <div class="prose">
+    <section id="kontakt" aria-labelledby="heading-kontakt">
+     <h2 id="heading-kontakt"><small>01</small><span data-lang="de" lang="de">Anbieter und Kontakt</span><span data-lang="en" lang="en">Owner and contact</span><span data-lang="ru" lang="ru">Владелец и контакты</span></h2>
+     <address><div>Oleksandr Izotov<br><span><span data-lang="de" lang="de">Schwäbisch Hall, Deutschland</span><span data-lang="en" lang="en">Schwäbisch Hall, Germany</span><span data-lang="ru" lang="ru">Schwäbisch Hall, Германия</span></span></div>
+  <div class="reach"><a href="mailto:oleksandr@izotov.dev">oleksandr@izotov.dev<svg class="arrow" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 12h29M19 1l11 11-11 11"/></svg></a><a href="tel:+4915172447262">+49 151 72447262<svg class="arrow" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 12h29M19 1l11 11-11 11"/></svg></a></div></address>
+    </section>
+
+    <section id="portfolio" aria-labelledby="heading-portfolio">
+     <h2 id="heading-portfolio"><small>02</small><span data-lang="de" lang="de">Über diese Website</span><span data-lang="en" lang="en">About this site</span><span data-lang="ru" lang="ru">Об этом сайте</span></h2>
+     <p><span data-lang="de" lang="de">Hier zeige ich eigene Softwareprojekte und beschreibe meine Arbeit. Ich betreibe dieses Portfolio als persönliches Projekt. Für Fragen zu meinen Projekten, Stellenangeboten oder einer Zusammenarbeit erreichst du mich per E-Mail oder telefonisch.</span><span data-lang="en" lang="en">I run this personal portfolio to show my software projects and explain my work. You can email or call me about a project, a job opportunity or a collaboration.</span><span data-lang="ru" lang="ru">В этом личном портфолио я показываю свои проекты и рассказываю, как они устроены. Если хочешь обсудить проект, вакансию или совместную работу, напиши мне или позвони.</span></p>
+    </section>
+
+    <section id="inhalte" aria-labelledby="heading-inhalte">
+     <h2 id="heading-inhalte"><small>03</small><span data-lang="de" lang="de">Verantwortung für Inhalte</span><span data-lang="en" lang="en">Responsibility for content</span><span data-lang="ru" lang="ru">Ответственность за материалы</span></h2>
+     <p><span data-lang="de" lang="de">Für die eigenen Inhalte dieser Website bin ich, Oleksandr Izotov, verantwortlich. Die interaktiven Beispiele zeigen ausgewählte Funktionen der Projekte. Sie bilden den aktuellen Betriebszustand der Dienste nicht ab.</span><span data-lang="en" lang="en">I, Oleksandr Izotov, am responsible for my own content on this site. The interactive examples demonstrate selected features of my projects. They do not report the current status of the services.</span><span data-lang="ru" lang="ru">За свои материалы на этом сайте отвечаю я, Олександр Изотов. Интерактивные примеры показывают отдельные функции проектов. По ним нельзя судить о текущем состоянии сервисов.</span></p>
+     <p><span data-lang="de" lang="de">Ich prüfe die Inhalte vor der Veröffentlichung. Falls dir ein Fehler oder eine mögliche Rechtsverletzung auffällt, schick mir bitte den Link zur betreffenden Seite und eine kurze Beschreibung.</span><span data-lang="en" lang="en">I check the content before publishing it. If you spot an error or a possible infringement, please send me the page link and a short description.</span><span data-lang="ru" lang="ru">Я проверяю материалы перед публикацией. Если заметишь ошибку или возможное нарушение прав, пришли ссылку на страницу и короткое описание.</span></p>
+    </section>
+
+    <section id="links" aria-labelledby="heading-links">
+     <h2 id="heading-links"><small>04</small><span data-lang="de" lang="de">Externe Links</span><span data-lang="en" lang="en">External links</span><span data-lang="ru" lang="ru">Внешние ссылки</span></h2>
+     <p><span data-lang="de" lang="de">Für Inhalte auf verlinkten Websites sind deren jeweilige Betreiber verantwortlich. Ich habe keinen Einfluss auf spätere Änderungen dieser Seiten. Hinweise auf rechtswidrige Inhalte prüfe ich und entferne betroffene Links bei Bedarf.</span><span data-lang="en" lang="en">The operators of linked websites are responsible for their content. I have no control over changes they make. I review reports of unlawful content and remove affected links when appropriate.</span><span data-lang="ru" lang="ru">За содержание внешних сайтов отвечают их владельцы. Я не контролирую изменения на этих сайтах. Если мне сообщат о незаконном содержании, я проверю страницу и при необходимости удалю ссылку.</span></p>
+    </section></div>
+ </div>
+ <div class="end">
+  <a data-doc-link href="/de/datenschutz/" lang="de">Datenschutz<svg class="arrow" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 12h29M19 1l11 11-11 11"/></svg></a>
+  <a class="up" href="#top"><span data-lang="de" lang="de">Nach oben</span><span data-lang="en" lang="en">Back to top</span><span data-lang="ru" lang="ru">Наверх</span><svg class="arrow" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 12h29M19 1l11 11-11 11"/></svg></a>
+ </div>
+</main>
+<footer><span>© Oleksandr Izotov 2026</span><a data-home href="/de/" class="return"><svg class="arrow" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 12h29M19 1l11 11-11 11"/></svg>izotov.dev</a></footer></template>
+<template data-panel="datenschutz"><div id="progress" aria-hidden="true"></div>
+<main>
+ <div class="mast">
+  <div class="headline"><h1 lang="de">Datenschutz<i></i></h1>
+   <p><span data-lang="de" lang="de">Wie ich mit deinen Daten umgehe</span><span data-lang="en" lang="en">Privacy notice for this portfolio</span><span data-lang="ru" lang="ru">Как обрабатываются твои данные</span></p>
+  </div>
+  <div class="object" aria-hidden="true"><canvas id="figure"></canvas></div>
+ </div>
+ <div class="reading">
+  <aside>
+   <nav class="contents"><a href="#ueberblick"><small>01</small><span data-lang="de" lang="de">Überblick</span><span data-lang="en" lang="en">Overview</span><span data-lang="ru" lang="ru">Обзор</span></a>
+<a href="#verantwortlich"><small>02</small><span data-lang="de" lang="de">Verantwortlicher</span><span data-lang="en" lang="en">Data controller</span><span data-lang="ru" lang="ru">Оператор данных</span></a>
+<a href="#hosting"><small>03</small><span data-lang="de" lang="de">Hosting und Server-Logs</span><span data-lang="en" lang="en">Hosting and server logs</span><span data-lang="ru" lang="ru">Хостинг и журналы сервера</span></a>
+<a href="#sprache"><small>04</small><span data-lang="de" lang="de">Sprache im Browser</span><span data-lang="en" lang="en">Language preference</span><span data-lang="ru" lang="ru">Язык в браузере</span></a>
+<a href="#kontakt"><small>05</small><span data-lang="de" lang="de">Kontakt und Links</span><span data-lang="en" lang="en">Contact and links</span><span data-lang="ru" lang="ru">Связь и ссылки</span></a>
+<a href="#rechte"><small>06</small><span data-lang="de" lang="de">Deine Rechte</span><span data-lang="en" lang="en">Your rights</span><span data-lang="ru" lang="ru">Твои права</span></a></nav>
+  </aside>
+  <div class="prose">
+    <section id="ueberblick" aria-labelledby="heading-ueberblick">
+     <h2 id="heading-ueberblick"><small>01</small><span data-lang="de" lang="de">Überblick</span><span data-lang="en" lang="en">Overview</span><span data-lang="ru" lang="ru">Обзор</span></h2>
+     <p><span data-lang="de" lang="de">Diese Erklärung gilt für mein Portfolio unter izotov.dev. Es enthält keine Werbung, keine Analysewerkzeuge und keine Tracking-Pixel. Schriften, Bilder, Videos und Skripte kommen vom eigenen Server, nicht von Drittanbietern.</span><span data-lang="en" lang="en">This notice covers my portfolio at izotov.dev. It contains no advertising, analytics tools or tracking pixels. Fonts, images, videos and scripts come from my own server, not from third parties.</span><span data-lang="ru" lang="ru">Эта информация относится к моему портфолио на izotov.dev. Здесь нет рекламы, аналитики и пикселей отслеживания. Шрифты, изображения, видео и скрипты загружаются с моего сервера, а не со сторонних сервисов.</span></p>
+     <p><span data-lang="de" lang="de">Die interaktiven Beispiele laufen im Browser. Wenn du einen Termin verschiebst oder eine Route auf dem Globus auswählst, sendet das Portfolio diese Eingaben an keinen Server. Beim Neuladen werden die Beispiele zurückgesetzt.</span><span data-lang="en" lang="en">The demos run in your browser. The portfolio sends no booking changes or route selections to a server. Reloading the page resets the demos.</span><span data-lang="ru" lang="ru">Демонстрации работают в браузере. Если ты перенесёшь запись в расписании или выберешь маршрут на глобусе, портфолио не отправит эти действия на сервер. При перезагрузке примеры вернутся в исходное состояние.</span></p>
+    </section>
+
+    <section id="verantwortlich" aria-labelledby="heading-verantwortlich">
+     <h2 id="heading-verantwortlich"><small>02</small><span data-lang="de" lang="de">Verantwortlicher</span><span data-lang="en" lang="en">Data controller</span><span data-lang="ru" lang="ru">Оператор данных</span></h2>
+     <address><div>Oleksandr Izotov<br><span><span data-lang="de" lang="de">Schwäbisch Hall, Deutschland</span><span data-lang="en" lang="en">Schwäbisch Hall, Germany</span><span data-lang="ru" lang="ru">Schwäbisch Hall, Германия</span></span></div>
+  <div class="reach"><a href="mailto:oleksandr@izotov.dev">oleksandr@izotov.dev<svg class="arrow" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 12h29M19 1l11 11-11 11"/></svg></a><a href="tel:+4915172447262">+49 151 72447262<svg class="arrow" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 12h29M19 1l11 11-11 11"/></svg></a></div></address>
+    </section>
+
+    <section id="hosting" aria-labelledby="heading-hosting">
+     <h2 id="heading-hosting"><small>03</small><span data-lang="de" lang="de">Hosting und Server-Logs</span><span data-lang="en" lang="en">Hosting and server logs</span><span data-lang="ru" lang="ru">Хостинг и журналы сервера</span></h2>
+     <p><span data-lang="de" lang="de">Die Website liegt auf einem gemieteten Server der HOSTKEY B.V. in einem Rechenzentrum in Island, also im Europäischen Wirtschaftsraum. Anfragen erreichen den Server über Cloudflare. Cloudflare liefert die Seiten aus und schützt sie vor Angriffen. Dabei verarbeitet Cloudflare deine IP-Adresse, den Zeitpunkt, die angeforderte Seite und Browserinformationen und kann technisch notwendige Sicherheits-Cookies setzen.</span><span data-lang="en" lang="en">The site runs on a server rented from HOSTKEY B.V. in a data centre in Iceland, inside the European Economic Area. Requests reach the server through Cloudflare, which delivers the pages and protects them from attacks. Cloudflare processes your IP address, the time, the page requested and browser information, and may set cookies that are needed for security.</span><span data-lang="ru" lang="ru">Сайт работает на арендованном сервере HOSTKEY B.V. в дата-центре в Исландии, то есть в Европейской экономической зоне. Запросы приходят на сервер через Cloudflare. Cloudflare доставляет страницы и защищает их от атак. При этом он обрабатывает IP-адрес, время запроса, адрес страницы и сведения о браузере и может устанавливать технически необходимые cookie для защиты.</span></p>
+     <p><span data-lang="de" lang="de">Der Webserver schreibt bei jedem Abruf einen Eintrag ins Zugriffsprotokoll: IP-Adresse, Datum und Uhrzeit, angeforderte Adresse, Statuscode, übertragene Datenmenge, verweisende Seite und Browserkennung. Ich nutze das Protokoll nur, um Fehler zu finden und Missbrauch abzuwehren. Nach 14 Tagen wird es automatisch gelöscht. Rechtsgrundlage ist mein berechtigtes Interesse an einem sicheren und funktionierenden Betrieb (Art. 6 Abs. 1 lit. f DSGVO).</span><span data-lang="en" lang="en">For every request the web server writes an access log entry: IP address, date and time, requested address, status code, amount of data sent, referring page and browser identifier. I use the log only to find errors and fend off abuse. It is deleted automatically after 14 days. The legal basis is my legitimate interest in running the site securely and reliably (Art. 6(1)(f) GDPR).</span><span data-lang="ru" lang="ru">При каждом запросе веб-сервер записывает в журнал IP-адрес, дату и время, запрошенный адрес, код ответа, объём переданных данных, страницу, с которой пришёл переход, и данные браузера. Я использую журнал только для поиска ошибок и защиты от злоупотреблений. Через 14 дней записи удаляются автоматически. Основание — мой законный интерес в безопасной и стабильной работе сайта (ст. 6, п. 1, подп. f GDPR).</span></p>
+     <p><span data-lang="de" lang="de">Cloudflare, Inc. hat ihren Sitz in den USA. Eine Übermittlung dorthin ist möglich. Cloudflare ist nach dem EU-US Data Privacy Framework zertifiziert. Einzelheiten zu Speicherdauer und Schutzmaßnahmen findest du in den Hinweisen der Anbieter.</span><span data-lang="en" lang="en">Cloudflare, Inc. is based in the United States, so data may be transferred there. Cloudflare is certified under the EU-US Data Privacy Framework. The providers’ notices explain retention and safeguards.</span><span data-lang="ru" lang="ru">Компания Cloudflare, Inc. находится в США, поэтому данные могут передаваться туда. Cloudflare сертифицирована по EU-US Data Privacy Framework. Сроки хранения и меры защиты описаны в политиках провайдеров.</span></p>
+     <div class="outlinks"><a href="https://hostkey.com/about-us/legal/privacy-statement/" rel="noreferrer noopener" target="_blank">HOSTKEY<svg class="arrow" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 12h29M19 1l11 11-11 11"/></svg></a><a href="https://www.cloudflare.com/privacypolicy/" rel="noreferrer noopener" target="_blank">Cloudflare<svg class="arrow" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 12h29M19 1l11 11-11 11"/></svg></a></div>
+    </section>
+
+    <section id="sprache" aria-labelledby="heading-sprache">
+     <h2 id="heading-sprache"><small>04</small><span data-lang="de" lang="de">Sprache im Browser</span><span data-lang="en" lang="en">Language preference</span><span data-lang="ru" lang="ru">Язык в браузере</span></h2>
+     <p><span data-lang="de" lang="de">Wenn du eine Sprache auswählst, speichert das Portfolio nur das Sprachkürzel unter <code>pulse-lang</code> im lokalen Speicher deines Browsers. So bleibt deine Auswahl beim nächsten Besuch erhalten. Der Eintrag enthält keine Nutzerkennung. Er bleibt bestehen, bis du ihn überschreibst oder die Website-Daten löschst.</span><span data-lang="en" lang="en">When you choose a language, the portfolio saves just its code as <code>pulse-lang</code> in your browser’s local storage. This remembers your choice for your next visit. The entry contains no user ID and stays until you change it or clear site data.</span><span data-lang="ru" lang="ru">Когда ты выбираешь язык, портфолио сохраняет только его код в локальном хранилище браузера под ключом <code>pulse-lang</code>. При следующем визите сайт откроется на выбранном языке. Запись не содержит идентификатора пользователя и хранится до смены языка или удаления данных сайта.</span></p>
+     <div class="forget"><button id="forget" type="button" hidden><span data-lang="de" lang="de">Spracheinstellung löschen</span><span data-lang="en" lang="en">Clear saved language</span><span data-lang="ru" lang="ru">Удалить настройку языка</span></button><span id="feedback" aria-live="polite"></span></div>
+    </section>
+
+    <section id="kontakt" aria-labelledby="heading-kontakt">
+     <h2 id="heading-kontakt"><small>05</small><span data-lang="de" lang="de">Kontakt und Links</span><span data-lang="en" lang="en">Contact and links</span><span data-lang="ru" lang="ru">Связь и ссылки</span></h2>
+     <p><span data-lang="de" lang="de">Der E-Mail-Link öffnet dein E-Mail-Programm. Erst wenn du eine Nachricht sendest, erhalte ich über die beteiligten Mailanbieter deine Adresse, gegebenenfalls deinen Namen und den Inhalt deiner Nachricht. Die Angaben sind freiwillig. Ohne Rückadresse kann ich nicht antworten.</span><span data-lang="en" lang="en">The email link opens your mail app. Only when you send a message do I receive your address, your name if supplied, and the message through the email providers involved. These details are voluntary. I need a reply address to respond.</span><span data-lang="ru" lang="ru">Ссылка на почту открывает почтовое приложение. Только после отправки письма я получу через почтовые сервисы твой адрес, имя, если оно указано, и текст сообщения. Эти сведения ты передаёшь добровольно. Для ответа мне нужен обратный адрес.</span></p>
+     <p><span data-lang="de" lang="de">Ich nutze die Angaben, um deine Anfrage zu beantworten (berechtigtes Interesse nach Art. 6 Abs. 1 lit. f DSGVO). Geht es um einen Vertrag mit dir oder um vorvertragliche Schritte auf deine Anfrage, gilt Art. 6 Abs. 1 lit. b DSGVO. Ich bewahre die Korrespondenz so lange auf, wie es für die Bearbeitung und Rückfragen erforderlich ist. Gesetzliche Aufbewahrungspflichten bleiben unberührt.</span><span data-lang="en" lang="en">I use these details to respond to your enquiry (legitimate interest under Art. 6(1)(f) GDPR). Art. 6(1)(b) GDPR applies when the message concerns a contract with you or steps you request before entering a contract. I keep correspondence as long as needed for the enquiry and follow-up, or longer if required by law.</span><span data-lang="ru" lang="ru">Я использую эти сведения для ответа на запрос (законный интерес по ст. 6, п. 1, подп. f GDPR). Если речь о договоре с тобой или о действиях по твоей просьбе до заключения договора, применяется подп. b того же пункта. Переписка хранится столько, сколько нужно для ответа и уточнений, или дольше, если этого требует закон.</span></p>
+     <p><span data-lang="de" lang="de">GitHub, LinkedIn, Telegram und die Projektseiten öffnen sich über externe Links. Es gibt kein Formular, das Nachrichten automatisch an Telegram weiterleitet. Beim Öffnen eines Links gelten die Datenschutzbestimmungen der jeweiligen Zielseite.</span><span data-lang="en" lang="en">GitHub, LinkedIn, Telegram and the project sites are external links. There is no form that automatically forwards messages to Telegram. When you open a link, the destination site’s privacy policy applies.</span><span data-lang="ru" lang="ru">GitHub, LinkedIn, Telegram и сайты проектов открываются по внешним ссылкам. Здесь нет формы, которая автоматически пересылает сообщения в Telegram. После перехода действует политика конфиденциальности соответствующего сайта.</span></p>
+    </section>
+
+    <section id="rechte" aria-labelledby="heading-rechte">
+     <h2 id="heading-rechte"><small>06</small><span data-lang="de" lang="de">Deine Rechte</span><span data-lang="en" lang="en">Your rights</span><span data-lang="ru" lang="ru">Твои права</span></h2>
+     <p><span data-lang="de" lang="de">Je nach den gesetzlichen Voraussetzungen hast du das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit (Art. 15–20 DSGVO). Wende dich dafür an <a href="mailto:oleksandr@izotov.dev">oleksandr@izotov.dev</a>.</span><span data-lang="en" lang="en">Subject to the applicable conditions, you can request access, correction, erasure, restriction of processing and data portability (Arts. 15–20 GDPR). You can reach me at <a href="mailto:oleksandr@izotov.dev">oleksandr@izotov.dev</a>.</span><span data-lang="ru" lang="ru">При выполнении предусмотренных законом условий ты можешь запросить доступ к данным, их исправление, удаление, ограничение обработки или перенос (ст. 15–20 GDPR). Напиши на <a href="mailto:oleksandr@izotov.dev">oleksandr@izotov.dev</a>.</span></p>
+     <p><span data-lang="de" lang="de"><strong>Widerspruchsrecht</strong>Bei einer Verarbeitung auf Grundlage berechtigter Interessen kannst du aus Gründen, die sich aus deiner besonderen Situation ergeben, jederzeit widersprechen (Art. 21 DSGVO).</span><span data-lang="en" lang="en"><strong>Right to object</strong>When processing relies on legitimate interests, you can object at any time on grounds relating to your particular situation (Art. 21 GDPR).</span><span data-lang="ru" lang="ru"><strong>Право на возражение</strong>Если основанием обработки служит законный интерес, ты можешь в любой момент возразить по причинам, связанным с твоей конкретной ситуацией (ст. 21 GDPR).</span></p>
+     <p><span data-lang="de" lang="de">Du kannst dich bei einer Datenschutzaufsichtsbehörde beschweren (Art. 77 DSGVO), zum Beispiel beim Landesbeauftragten für den Datenschutz und die Informationsfreiheit Baden-Württemberg.</span><span data-lang="en" lang="en">You can lodge a complaint with a data protection authority (Art. 77 GDPR), for example the State Commissioner for Data Protection and Freedom of Information in Baden-Württemberg.</span><span data-lang="ru" lang="ru">Ты можешь подать жалобу в надзорный орган по защите данных (ст. 77 GDPR), например уполномоченному по защите данных и свободе информации земли Баден-Вюртемберг.</span></p>
+     <div class="outlinks"><a href="https://www.baden-wuerttemberg.datenschutz.de/beschwerde/" rel="noreferrer noopener" target="_blank"><span data-lang="de" lang="de">Beschwerde beim LfDI BW</span><span data-lang="en" lang="en">Contact the LfDI BW</span><span data-lang="ru" lang="ru">Обращение в LfDI BW</span><svg class="arrow" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 12h29M19 1l11 11-11 11"/></svg></a></div>
+    </section></div>
+ </div>
+ <div class="end">
+  <a data-doc-link href="/de/impressum/" lang="de">Impressum<svg class="arrow" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 12h29M19 1l11 11-11 11"/></svg></a>
+  <a class="up" href="#top"><span data-lang="de" lang="de">Nach oben</span><span data-lang="en" lang="en">Back to top</span><span data-lang="ru" lang="ru">Наверх</span><svg class="arrow" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 12h29M19 1l11 11-11 11"/></svg></a>
+ </div>
+</main>
+<footer><span>© Oleksandr Izotov 2026</span><a data-home href="/de/" class="return"><svg class="arrow" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 12h29M19 1l11 11-11 11"/></svg>izotov.dev</a></footer></template>
+<dialog id="reader" aria-labelledby="storytitle">
+ <div class="studyBar">
+  <button class="close" autofocus><span class="x" aria-hidden="true"></span><span data-i="close">Schließen</span></button>
+  <nav class="projectList" aria-label="Projects"></nav>
+  <div class="studyLocale"></div><div class="readProgress" aria-hidden="true"></div>
+ </div>
+ <article></article>
+</dialog>
+<dialog id="viewer" aria-label="Gallery">
+ <div class="viewBar"><button class="close"><span class="x" aria-hidden="true"></span><span data-i="close">Schließen</span></button>
+ <div class="viewChoices"></div><button class="viewZoom" aria-label="Zoom">+</button></div>
+ <div class="viewScroll"><img alt="" width="2400" height="1500"></div>
+</dialog>
+</body></html>

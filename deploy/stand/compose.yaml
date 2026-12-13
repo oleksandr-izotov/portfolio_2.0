@@ -1,0 +1,15 @@
+# Stand: docker compose -f deploy/stand/compose.yaml up -d
+# Opens on 127.0.0.1:8090. To reach it from other devices, put the address to
+# listen on into deploy/stand/.env (not in git), e.g. STAND_HOST=<tailscale-ip>.
+name: izotov-stand
+services:
+  web:
+    image: nginx:1.24.0-alpine
+    restart: unless-stopped
+    ports:
+      - "${STAND_HOST:-127.0.0.1}:8090:80"
+    volumes:
+      - ../../dist:/srv/izotov.dev/dist:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ../nginx/izotov.dev.locations.conf:/etc/nginx/snippets/izotov.dev.locations.conf:ro
+      - ./security-headers.stand.conf:/etc/nginx/snippets/izotov.dev.security-headers.conf:ro

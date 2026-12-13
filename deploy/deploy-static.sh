@@ -1,55 +1,45 @@
 #!/usr/bin/env bash
-# Builds the portfolio and uploads dist/ to the VPS via tar-over-ssh.
-# Atomic swap: extracts to dist.new/, then mv over dist/ on success.
+# Builds the pages and uploads dist/ to the server via tar over ssh.
+# Atomic swap: extracts to dist.new/, then moves it over dist/, keeping the
+# previous release as dist.bak.prev for a one-command rollback.
 #
-# Usage:  ./deploy/deploy-static.sh [--no-build]
+# Usage:  IZOTOV_SSH_TARGET=deploy@<host> ./deploy/deploy-static.sh
+# There is deliberately no default target.
 
 set -euo pipefail
 
-# SSH target is configurable so this runs both from a workstation (key file,
-# direct login) and from a server that already has a host alias with ProxyJump
-# in ~/.ssh/config. Override with:
-#   IZOTOV_SSH_TARGET=deploy@<host> IZOTOV_SSH_KEY=~/.ssh/id_rsa ./script.sh
-# There is deliberately no default: the old one pointed at a server the site
-# no longer lives on, and a forgotten variable would have deployed there.
 SSH_TARGET="${IZOTOV_SSH_TARGET:?set IZOTOV_SSH_TARGET, e.g. deploy@<host>}"
 SSH_KEY="${IZOTOV_SSH_KEY:-}"
 SSH_OPTS=(-o StrictHostKeyChecking=accept-new)
 if [ -n "$SSH_KEY" ]; then SSH_OPTS+=(-i "$SSH_KEY"); fi
-# Remote layout is configurable for the same reason the SSH target is.
 REMOTE_BASE="${IZOTOV_REMOTE_BASE:-/srv/izotov.dev}"
-LOCAL_DIST="$(cd "$(dirname "$0")/.." && pwd)/dist"
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 
-if [ "${1:-}" != "--no-build" ]; then
-  echo "==> Building portfolio"
-  ( cd "$(dirname "$0")/.." && npm run build )
-fi
+echo "==> Building pages and checking paths"
+( cd "$ROOT" && node legal/build.mjs && node start.mjs --check )
 
-if [ ! -d "$LOCAL_DIST" ]; then
-  echo "ERROR: $LOCAL_DIST not found — run npm run build first" >&2
-  exit 1
-fi
+# Files from the release archive arrived as 0600. nginx runs as www-data and
+# would answer 403 for every one of them, so make the tree world-readable.
+chmod -R a+rX "$ROOT/dist"
 
 echo "==> Preparing remote staging dir"
 ssh "${SSH_OPTS[@]}" "$SSH_TARGET" \
   "mkdir -p '$REMOTE_BASE' && rm -rf '$REMOTE_BASE/dist.new' && mkdir -p '$REMOTE_BASE/dist.new'"
 
 echo "==> Streaming dist/ via tar over ssh"
-tar czf - -C "$LOCAL_DIST" . \
-  | ssh "${SSH_OPTS[@]}" "$SSH_TARGET" \
-      "tar xzf - -C '$REMOTE_BASE/dist.new'"
+tar czf - -C "$ROOT/dist" . \
+  | ssh "${SSH_OPTS[@]}" "$SSH_TARGET" "tar xzf - --no-same-owner -C '$REMOTE_BASE/dist.new'"
 
 echo "==> Atomic swap (dist <- dist.new), keeping previous as dist.bak.prev"
 ssh "${SSH_OPTS[@]}" "$SSH_TARGET" bash -s <<REMOTE
 set -euo pipefail
 cd "$REMOTE_BASE"
 if [ -d dist ]; then
-  rm -rf dist.bak.prev 2>/dev/null || true
+  rm -rf dist.bak.prev
   mv dist dist.bak.prev
 fi
 mv dist.new dist
-echo "Swap done. Previous build preserved as dist.bak.prev."
-ls -la dist | head -5
+echo "Swap done. Previous release kept as dist.bak.prev."
 REMOTE
 
-echo "==> Done."
+echo "==> Done. Rollback: ssh \$IZOTOV_SSH_TARGET 'cd $REMOTE_BASE && mv dist dist.bad && mv dist.bak.prev dist'"
