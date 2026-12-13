@@ -6,7 +6,7 @@ const root=document.documentElement
 const reader=$('#reader'),viewer=$('#viewer'),article=$('article',reader)
 const slugs=['kliniq','cp-binom','fortochka'],names=['Kliniq','cp-binom','Fortochka']
 const colors=['#71efbf','#4066ff','#b1a3ff']
-const screens=[[[1,'product'],[2,'heads'],[4,'dayLabel'],[7,'week'],[5,'finder']],[[1,'product'],[3,'courses'],[4,'maths'],[6,'places']],[[1,'product'],[2,'heads'],[3,'links']]]
+const screens=[[[8,'product'],[2,'heads'],[9,'dayLabel'],[10,'week'],[5,'finder']],[[1,'product'],[3,'courses'],[4,'maths'],[6,'places']],[[1,'product'],[2,'heads'],[3,'links']]]
 const captions=[
  [
   ['The landing page opens on a rendered surgical light. Scroll, and it dissolves into a point cloud that settles into an operating theatre.','Die Startseite beginnt mit einer gerenderten OP-Leuchte. Beim Scrollen zerfällt sie in eine Punktwolke, die sich zum OP-Saal formt.','Лендинг открывается рендером операционной лампы. При прокрутке она рассыпается на облако точек и собирается в операционную.'],
