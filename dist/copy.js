@@ -43,7 +43,7 @@ export const copy={
  talk:['Let’s talk.','Schreib mir.','На связи.'],backtop:['Back to top','Nach oben','Наверх'],
  close:['Close','Schließen','Закрыть'],next:['Next','Weiter','Далее'],
  copy:['Copy email','Adresse kopieren','Скопировать почту'],copied:['Copied','Kopiert','Скопировано'],
- heads:['Overview','Übersicht','Обзор'],week:['Week','Woche','Неделя'],dayLabel:['Day','Tag','День'],product:['Homepage','Startseite','Главная'],links:['Locations','Standorte','География'],
+ heads:['Overview','Übersicht','Обзор'],week:['Week','Woche','Неделя'],dayLabel:['Day','Tag','День'],product:['Homepage','Startseite','Главная'],finder:['Find a slot','Freie Zeiten','Поиск окна'],links:['Locations','Standorte','География'],
  source:['Source code','Quellcode','Исходный код'],
  bigger:['Enlarge screenshot','Bild vergrößern','Увеличить скриншот'],
  see0:['View live demo','Live-Demo','Открыть демо'],see1:['Visit the school','Zur Schule','Сайт школы'],see2:['Archived site','Archivierte Website','Архив сайта'],
